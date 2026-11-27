@@ -1,0 +1,15 @@
+# Python 3.12, CPU only.
+# Versions checked on the local Windows machine, 2026-11-04.
+# `rich` stays below 14 for Streamlit 1.37.
+# Encoder weights are fetched separately and loaded from a local directory.
+
+numpy==1.26.4
+scikit-learn==1.5.1
+
+torch==2.14.1
+transformers==5.21.0
+tokenizers==0.23.3
+safetensors==0.8.0
+
+streamlit==1.37.1
+rich==13.9.4
