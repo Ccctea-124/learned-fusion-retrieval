@@ -15,6 +15,11 @@ report/*
 !report/README.md
 output/
 
+# ---- Local demo/deck tooling and scratch (not part of the repo) ----
+.demo-tools/
+.slidep/
+poster_deck/
+
 # ---- Downloaded datasets and model caches (reproducible, too large) ----
 data/*
 !data/README.md
