@@ -1,0 +1,30 @@
+Log of the run that produced results/main_table.csv.
+Command: python code/evaluate.py
+Document vectors were already cached, so the encoding step is not repeated here.
+
+dataset
+  documents 5183, queries 1109
+  train 809 judged queries, 919 relevant pairs, median 1 per query, 90.5% have exactly one
+  test  300 judged queries, 339 relevant pairs, median 1 per query, 92.3% have exactly one
+bm25 index: 5183 documents, 33040 terms, avgdl 133.0, 0.5s
+
+dense: loaded cached vectors all-MiniLM-L6-v2_docs_5183.npz (5183, 384)
+dense: encoded 1109 queries in 2.3s
+scores: 1109 x 5183 in 0.8s
+fusion: 138788 candidate rows, 888 positive (0.64%), fitted in 0.2s, candidate recall@100 on train 0.9677
+fusion weights: bm25_z 1.079, dense_z 1.608, bm25_rank 0.019, dense_rank -0.036
+
+split arm     nDCG@10  95% CI             delta vs bm25 [CI]   ties    R@100     p50/p95 ms
+train bm25    0.6668   [0.6389, 0.6933]                                0.9007    0.86 / 1.20
+train dense   0.6602   [0.6319, 0.6871]   -0.0066 [-0.0315, +0.0175] 425/809 0.9324    0.46 / 0.70
+train rrf     0.6976   [0.6702, 0.7226]   +0.0308 [+0.0154, +0.0455] 533/809 0.9547    1.33 / 2.10
+train fusion  0.7245   [0.6985, 0.7492]   +0.0578 [+0.0422, +0.0732] 540/809 0.9584    1.49 / 2.27
+test  bm25    0.6635   [0.6169, 0.7098]                                0.8792    0.87 / 1.36
+test  dense   0.6451   [0.5984, 0.6899]   -0.0184 [-0.0586, +0.0220] 161/300 0.9250    0.46 / 0.79
+test  rrf     0.6897   [0.6459, 0.7327]   +0.0262 [+0.0028, +0.0494] 212/300 0.9550    1.35 / 2.06
+test  fusion  0.7236   [0.6815, 0.7644]   +0.0601 [+0.0374, +0.0839] 205/300 0.9517    1.51 / 2.66
+train: smallest detectable |delta| on nDCG@10 = 0.0245 (dense) / 0.0154 (fusion) at 95%
+test: smallest detectable |delta| on nDCG@10 = 0.0403 (dense) / 0.0233 (fusion) at 95%
+self-check: bm25 nDCG@10 on the held-out queries 0.6635 against the published 0.665
+elapsed 16.7s
+wrote results/

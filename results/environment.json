@@ -1,0 +1,49 @@
+{
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "1.26.4",
+  "config": {
+    "k1": 0.9,
+    "b": 0.4,
+    "rrf_k": 60,
+    "depth": 100,
+    "max_len": 256,
+    "bootstrap_draws": 5000,
+    "seed": 0,
+    "model": "all-MiniLM-L6-v2"
+  },
+  "data": {
+    "documents": 5183,
+    "queries": 1109,
+    "train": {
+      "queries_with_judgements": 809,
+      "relevant_pairs": 919,
+      "median_relevant_per_query": 1,
+      "share_with_one_relevant": 0.9048,
+      "queries_missing_from_queries_file": 0
+    },
+    "test": {
+      "queries_with_judgements": 300,
+      "relevant_pairs": 339,
+      "median_relevant_per_query": 1,
+      "share_with_one_relevant": 0.9233,
+      "queries_missing_from_queries_file": 0
+    }
+  },
+  "fusion_weights": {
+    "bm25_z": 1.0794869258055573,
+    "dense_z": 1.6079378711873746,
+    "bm25_rank": 0.019322114618370276,
+    "dense_rank": -0.0364303754402435
+  },
+  "smallest_detectable": {
+    "train": {
+      "detectable": 0.01540960780984965,
+      "detectable_dense": 0.02446681081586867
+    },
+    "test": {
+      "detectable": 0.02334225436327008,
+      "detectable_dense": 0.04033779851838883
+    }
+  }
+}

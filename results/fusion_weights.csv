@@ -1,0 +1,6 @@
+feature,weight
+bm25_z,1.0795
+dense_z,1.6079
+bm25_rank,0.0193
+dense_rank,-0.0364
+intercept,-2.6174
